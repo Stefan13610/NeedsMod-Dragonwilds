@@ -57,6 +57,13 @@ Windows). Rejestry serwerow: `work/server_pak` (z FTP) i `work/server_win_pak` (
 `D:\DragonwildsServer` (SteamCMD app 4019830). `tools/local_server/install_mod.ps1` kopiuje pak z `work/out_server_win` do `~mods`
 serwera i wgrywa `DedicatedServer.ini`; `tools/local_server/start.ps1` uruchamia serwer. Klient: Direct IP 127.0.0.1:7777.
 
+## Postac a serwer bez paka
+
+Postac, ktora uzyla Toalety albo czaru, ma ich identyfikatory w `Saved/SaveCharacters/<nazwa>.json` i serwer BEZ paka
+odrzuca ja ("corrupted world save", w logu `CharCantLoad`). Przed wejsciem na taki serwer, przy zamknietej grze:
+`python -I tools/clean_character.py "%LOCALAPPDATA%\RSDragonwilds\Saved\SaveCharacters\<nazwa>.json" --apply` (robi kopie).
+Albo testuj moda osobna postacia.
+
 ## Czar na serwerze
 
 Czar jest w paku po stronie serwera (47 czarow w logu), ale odblokowanie czaru to stan postaci. Na serwerze dedykowanym

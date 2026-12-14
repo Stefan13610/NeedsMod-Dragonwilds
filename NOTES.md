@@ -551,3 +551,17 @@ nie w singleplayerze. Po poprawce `os.execute`: perf moda 5-10 ms/s (bylo ~180),
 - `deploy.ps1`: bez parametru -WithRuneSchema; ustawia `RuneSchema : 0` w mods.txt, zmienia `RuneSchema\enabled.txt` na
   `.disabled` (enabled.txt ma pierwszenstwo przed mods.txt), usuwa `RuneSchema\mods\NeedsMod`. Wgrane 15:10; w grze CTRL+R.
 - Zapis postaci: linia `PrivyBuilt=` w starych `Saved/<guid>.txt` jest ignorowana (ReadKV), nie trzeba kasowac.
+
+## Postac z wpisami NeedsMod nie wchodzi na serwer bez paka (2026-12-14 16:14) - ROZWIAZANE narzedziem
+
+- Objaw: po dolaczeniu do 4netplayers (vanilla) "corrupted world save" w UI; log klienta: `Connection Failed for reason [CharCantLoad]`,
+  `Connection to server has completed [failure] Info[Failed to load character state]`. Lokalny serwer (z pakiem) te sama postac wczytal
+  (tylko `Unknown Actor Class in ActorsInteractedWith entry, skipping: BP_Magic_Toaleta_C` - ten wpis jest tolerowany).
+- Mechanizm: stan postaci to lokalny JSON `Saved/SaveCharacters/<nazwa>.json` (~70 KB, LZ4 do serwera przy wejsciu, `LoadStateFromJson`
+  na serwerze). Po uzyciu toalety/czaru trafiaja do niego: `GameProgress/Progress/ActorsInteractedWith` (klasa aktora),
+  `BuildingsUnlocked` (PersistenceID `NeedsModToaleta0000001`), `SpellsUnlocked` i `Spellcasting/SelectedSpells` (48 slotow)
+  (`NeedsModSpellToaleta01`). Serwer bez paka nie zna tych ID -> odrzuca cala postac.
+- Narzedzie: `python -I tools/clean_character.py <json> [--apply]` - usuwa te wpisy (edycja tekstowa, slot paska czarow -> ""),
+  kopia `<json>.<data>.needsmod.bak`, odmawia przy uruchomionej grze. Uzyte 16:3x na Stefan136.json (69795 -> 69673 B).
+- Wniosek: dopoki pak nie jest na 4netplayers, kazda sesja z toaleta/czarem (solo albo lokalny serwer) "brudzi" postac i przed
+  wejsciem na 4netplayers trzeba ja wyczyscic. Najprosciej: osobna postac do testow moda. Wpis w PLAN-SERWER (S3 ryzyko).

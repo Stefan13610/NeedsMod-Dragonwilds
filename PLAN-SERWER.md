@@ -78,6 +78,8 @@ Ten sam pak musi byc u serwera **i u kazdego klienta** (assety musza byc identyc
 
 ## Faza S3 - serwer (gotowe = toaleta dziala na serwerze dedykowanym u 2 graczy)
 
+- [ ] S3.0 UWAGA (2026-12-14): postac, ktora uzyla toalety/czaru, nie wchodzi na serwer bez paka (CharCantLoad) - przed
+  wejsciem na 4netplayers czyscic `tools/clean_character.py`, albo testowac moda osobna postacia. Uzytkownik: na razie NIE wgrywamy na 4netplayers.
 - [ ] S3.1 Zgoda uzytkownika na zapis FTP. Upload `~mods/<pak>` przez FTP (curl -T), ten sam plik co u klientow.
 - [ ] S3.2 Restart serwera z panelu (uzytkownik). W logu serwera: `Mounted`/`LogIoStore` dla naszego paka, brak crashy,
       `BuildingPieceData data assets loaded: 1187`.
