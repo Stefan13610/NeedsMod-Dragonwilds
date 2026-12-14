@@ -1,0 +1,6 @@
+[/Script/Dominion.DedicatedServerSettings]
+OwnerId=TU_WPISZ_SWOJ_IDENTYFIKATOR_Z_GRY
+ServerName=NeedsMod Test
+DefaultWorldName=NeedsModTest
+AdminPassword=needsmod-admin
+WorldPassword=

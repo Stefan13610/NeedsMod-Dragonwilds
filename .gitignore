@@ -1,0 +1,22 @@
+# dane dostepowe i identyfikatory
+serwer ftp.txt
+tools/local_server/DedicatedServer.ini
+
+# pliki robocze: wyciagniete assety gry, zbudowane paki, dumpy UE4SS (zawieraja tresci gry - nie publikujemy)
+work/
+dumps/
+NeedsMod/Saved/
+NeedsMod/probe_*.txt
+NeedsMod/settings.txt
+
+# narzedzia firm trzecich (pobierane osobno)
+tools/steamcmd/
+tools/UAssetGUI/
+tools/retoc/*.exe
+tools/retoc/*.zip
+tools/__pycache__/
+__pycache__/
+
+# schematy JSON RuneSchema (mod firm trzecich, juz nieuzywany)
+schemas/
+NeedsMod/*.save.txt
